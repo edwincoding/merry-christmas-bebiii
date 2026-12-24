@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>merry Christmas, my baby</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#eef4ff;font:16px/1.75 Nunito,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#hi,#main{position:absolute;inset:0;transition:opacity 1.2s}
+#hi{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+h1{font:italic 500 clamp(3rem,11vw,6.5rem)/1.1 "Cormorant Garamond","EB Garamond",Palatino,Georgia,serif;margin:0;color:#d1ebf6;text-shadow:0 0 18px rgba(150,205,255,.6)}
+#main{overflow-y:auto;opacity:0;visibility:hidden;padding:40px 18px}
+#main h1{text-align:center;font-size:clamp(2.6rem,9vw,4.5rem);margin-bottom:20px}
+article{max-width:620px;margin:0 auto 40px;padding:26px 28px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.18);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+article p{margin:0 0 1.2em}article p:last-child{margin:0}
+body.snow #hi{opacity:0;pointer-events:none}
+body.snow #main{opacity:1;visibility:visible}
+button{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 16px;font:600 14px Nunito,sans-serif;cursor:pointer}
+</style></head><body>
+<canvas></canvas>
+<div id="hi"><h1>Merry Christmas!</h1></div>
+<div id="main">
+<h1>Merry Christmas ♡</h1>
+<article>
+<p>merry Christmas, my baby! 🫶</p>
+<p>thank you for this heartfelt message, baby. sana malaman mo na ang pagdating mo sa buhay ko ay isang bagay na palagi kong pasasalamatan. alam mo, kung makikita mo lang ang sarili mo sa mata ko, maiintindihan mo kung bakit ko nasasabi yung mga nasasabi ko.</p>
+<p>alam ko na ang taon na 'to ay hindi naging madali para sa ating dalawa. we've shared uncertainties, difficult conversations, and moments, many moments where we weren't sure how to navigate. but despite everything, i'm thankful that i got to experience all these things with you. you've taught me so much about patience, understanding, and being more intentional with the way i love someone. i hope i've also made you feel that love can be something you don't have to be afraid of.</p>
+<p>baby, hindi mo kailangang maging ibang tao, wala kang kailangang gawin para lang makuha mo yung saya at pagmamahal na nararapat sa'yo. sana palagi mong kilalanin ang sarili mo, alamin ang gusto mo, at maging taong kaya mong maipagmalaki. i'll always be cheering for you too. even if you think they're the smallest things.</p>
+<p>sa pagpasok natin ng bagong taon, sana mas marami pa tayong kwentong maibabahagi sa isa't isa, marami pang saya, tawanan, mga dates, gala, and even the ordinary days that we'll eventually look back on with fondness. i don't know exactly what every chapter ahead will look like, but i'm excited about the things we have yet to discover.</p>
+<p>thank you for letting me be part of your life, bebi. thank you for trusting me with your thoughts, your stories, your happiness, and even the parts of yourself that you sometimes find difficult to share. i hope i get to know you more and more, even in ways neither of us has discovered yet.</p>
+<p>i hope this Christmas brings you even a little bit of the warmth you've given me. you deserve so many beautiful things, my love, and i hope life gives you more reasons to believe that.</p>
+<p>i love you so much, bebi. thank you for being one of the most beautiful parts of my year.</p>
+<p>merry Christmas, my baby. here's to more memories and more chapters together. :)))</p>
+</article>
+</div>
+<button id="again" type="button">skip</button>
+<script>
+var c=document.querySelector('canvas'),x=c.getContext('2d'),W,H,sparks=[],rockets=[],flakes=[],snow,start,next;
+var btn=document.getElementById('again'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+flakes=[];for(var i=0;i<Math.min(220,W*H/5000);i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.8,p:Math.random()*7})}
+function settle(){snow=true;document.body.classList.add('snow');btn.textContent='replay fireworks'}
+function play(){snow=false;start=performance.now();next=0;sparks=[];rockets=[];document.body.classList.remove('snow');btn.textContent='skip'}
+function burst(a,b){var hue=[0,45,130,200,320][Math.random()*5|0];var R=Math.max(7,Math.min(W,H)/60);for(var i=0;i<170;i++){var t=Math.random()*6.283,v=R*(.25+.75*Math.sqrt(Math.random()));sparks.push({x:a,y:b,vx:Math.cos(t)*v,vy:Math.sin(t)*v,life:1,c:'hsl('+hue+',95%,'+(62+Math.random()*25)+'%)'})}}
+var prev=0;
+function frame(now){requestAnimationFrame(frame);var k=Math.min((now-prev)/16.7||1,3);prev=now;x.clearRect(0,0,W,H);x.globalAlpha=1;
+if(!snow){var t=now-start;if(t<1900&&now>next){next=now+260;rockets.push({x:W*(.12+Math.random()*.76),y:H,top:H*(.1+Math.random()*.35)})}if(t>3600)settle()}
+rockets=rockets.filter(function(r){r.y-=H/34*k;x.fillStyle='#ffe9b0';x.fillRect(r.x-1.5,r.y,3,14);if(r.y<=r.top){burst(r.x,r.y);return false}return true});
+sparks=sparks.filter(function(s){s.x+=s.vx*k;s.y+=s.vy*k;s.vy+=.05*k;s.vx*=Math.pow(.98,k);s.life-=.017*k;if(s.life<=0)return false;x.globalAlpha=s.life;x.strokeStyle=s.c;x.lineWidth=3.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*3,s.y-s.vy*3);x.stroke();return true});
+if(snow){x.globalAlpha=.8;x.fillStyle='#fff';flakes.forEach(function(f){if(!calm){f.y+=(.3+f.r*.28)*k;f.x+=Math.sin(now/900+f.p)*.4*k;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()})}}
+btn.onclick=function(){snow?play():(sparks=[],rockets=[],settle())};
+addEventListener('resize',size);size();play();if(calm)settle();requestAnimationFrame(frame);
+</script></body></html>
